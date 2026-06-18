@@ -1,4 +1,4 @@
-# Sobe o analysis-service em container, lendo as variaveis do .env (copie de
+# Sobe o why-jvm-mcp em container, lendo as variaveis do .env (copie de
 # .env.example). Util para rodar/testar o servico isolado e para construir e
 # publicar a imagem (`docker compose build` + `docker compose push`).
 #
@@ -6,7 +6,7 @@
 #   cp .env.example .env   # ajuste o que precisar
 #   docker compose up --build
 services:
-  analysis-service:
+  why-jvm-mcp:
     image: marcosaaj/why-jvm-mcp:latest
     build: .
     env_file:
