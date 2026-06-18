@@ -1,6 +1,6 @@
-# Build estatico do analysis-service (lado Go do split). Sem CGO: um binario
-# auto-contido que roda numa imagem minima. O go.mod nao tem dependencia externa,
-# entao o build e offline e rapido — nada de baixar modulos.
+# Build estatico do analysis-service. Sem CGO: um binario auto-contido que roda
+# numa imagem minima. O go.mod nao tem dependencia externa, entao o build e
+# offline e rapido — nada de baixar modulos.
 FROM golang:1.23-alpine AS build
 WORKDIR /src
 # go.mod primeiro: aproveita o cache de camadas quando muda so o codigo.
