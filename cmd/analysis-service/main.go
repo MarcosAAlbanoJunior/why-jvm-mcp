@@ -1,5 +1,5 @@
-// Command analysis-service e o lado Go do split: recebe os incidentes que o lado
-// Java extrai do JFR, persiste, investiga (loop do agente) e despacha o laudo.
+// Command analysis-service recebe incidentes da JVM via HTTP, persiste, investiga
+// com o loop do agente e despacha o laudo.
 package main
 
 import (

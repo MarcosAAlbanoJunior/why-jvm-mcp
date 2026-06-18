@@ -1,7 +1,7 @@
 // Package tools expoe o catalogo de tools como leitores finos sobre o
 // IncidentRecord ja persistido. Cada tool le uma fatia do JSON e devolve um
-// agregado em texto — o mesmo formato que as tools Java produzem, para o agente
-// receber o contexto consistente. NUNCA parseia JFR (isso e do lado Java).
+// agregado em texto para o agente. Opera apenas sobre o JSON ja agregado; nunca
+// parseia JFR.
 package tools
 
 import (
@@ -33,7 +33,7 @@ type Registry struct {
 	order  []string
 }
 
-// NewRegistry monta o catalogo. A ordem espelha o McpToolRegistry do core.
+// NewRegistry monta o catalogo de tools na ordem de registro.
 func NewRegistry(st store.Store) *Registry {
 	r := &Registry{store: st, byName: map[string]Tool{}}
 	r.register(Tool{"triage",

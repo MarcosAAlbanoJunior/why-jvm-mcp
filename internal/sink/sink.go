@@ -1,5 +1,5 @@
-// Package sink despacha o laudo para onde o humano vê. LogSink e Slack hoje;
-// e-mail / WhatsApp depois. Espelha a fronteira Sink do core Java.
+// Package sink despacha o laudo para onde o humano vê. Implementacoes: Log
+// (default) e Webhook (Slack/Mattermost).
 package sink
 
 import (

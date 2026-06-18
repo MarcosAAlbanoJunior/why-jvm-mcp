@@ -7,7 +7,7 @@ import (
 	"github.com/MarcosAAlbanoJunior/why-jvm-mcp/internal/incident"
 )
 
-// Constantes da triagem (espelham TriageTool no core).
+// Constantes da triagem.
 const (
 	// shareThreshold: fracao da latencia a partir da qual uma dimensao e suspeita.
 	shareThreshold = 0.10
@@ -21,8 +21,8 @@ type hypothesis struct {
 	nextStep  string
 }
 
-// renderTriage porta TriageTool.report: hipotese inicial a partir dos sinais
-// headline ja calculados pelo lado Java. Deterministico, sem LLM.
+// renderTriage monta a hipotese inicial a partir dos sinais headline do
+// incidente. Deterministico, sem LLM.
 func renderTriage(r *incident.Record) string {
 	sig := r.TriageSignals
 	h := hypothesize(r, sig)
@@ -131,7 +131,7 @@ func lockLine(s *incident.TriageSignals) string {
 	return fmt.Sprintf("espera total %dms", s.TotalLockWaitMs)
 }
 
-// downstreamLine resume a arvore do trace (Tier 3): o span dominante ou N+1.
+// downstreamLine resume a arvore do trace: o span dominante ou N+1.
 func downstreamLine(r *incident.Record) string {
 	traces := r.Dimensions.SlowTraces
 	if len(traces) == 0 {

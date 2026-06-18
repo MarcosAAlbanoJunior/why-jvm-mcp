@@ -8,7 +8,7 @@ import (
 	"github.com/MarcosAAlbanoJunior/why-jvm-mcp/internal/agent"
 )
 
-// DefaultGeminiModel espelha o default do lado Java (LlmProviders.fromEnv).
+// DefaultGeminiModel e o model id default do provider Gemini.
 const DefaultGeminiModel = "gemini-2.5-flash"
 
 const geminiMaxTokens = 8192

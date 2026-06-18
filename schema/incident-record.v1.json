@@ -98,7 +98,7 @@
     },
     "dimensions": {
       "type": "object",
-      "description": "Agregados por dimensao, ja no formato que cada tool devolve hoje em Java. Cada membro pode ser null se o JFR nao tinha aquela dimensao na janela. Portao 2: o Go entrega ao LLM so a dimensao pedida.",
+      "description": "Agregados por dimensao, ja no formato que cada tool devolve. Cada membro pode ser null se o JFR nao tinha aquela dimensao na janela; o agente recebe apenas a dimensao que pedir.",
       "additionalProperties": false,
       "properties": {
         "gcActivity": {
@@ -219,7 +219,7 @@
     },
     "codeContext": {
       "type": ["object", "null"],
-      "description": "Contexto de codigo do frame de topo da app no stack da exception (Tier 2, code-aware RCA). Resolvido pelo agente in-JVM na captura — o Go so renderiza, nunca acessa o fonte. snippet null quando origin == UNAVAILABLE (fonte indisponivel em runtime; jamais fabricado).",
+      "description": "Contexto de codigo do frame de topo da app no stack da exception. Resolvido na captura do incidente; o servico de analise apenas renderiza, nunca acessa o fonte. snippet null quando origin == UNAVAILABLE (fonte indisponivel em runtime; jamais fabricado).",
       "additionalProperties": false,
       "required": ["symbol", "file", "line", "origin"],
       "properties": {

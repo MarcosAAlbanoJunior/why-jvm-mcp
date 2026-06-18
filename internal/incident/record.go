@@ -1,6 +1,7 @@
-// Package incident modela o IncidentRecord do contrato do split. As structs
-// batem 1:1 com schema/incident-record.v1.json (chaves json = nomes do schema);
-// campos anulaveis sao ponteiros. O Go NUNCA parseia JFR — so consome este JSON.
+// Package incident modela o IncidentRecord recebido no ingest. As structs batem
+// 1:1 com schema/incident-record.v1.json (chaves json = nomes do schema); campos
+// anulaveis sao ponteiros. O servico consome este JSON ja agregado; nunca parseia
+// JFR.
 package incident
 
 import (
@@ -13,7 +14,7 @@ import (
 const SchemaVersion = 1
 
 // Record e o pacote de evidencia de um incidente, ja com os agregados extraidos
-// pelo lado Java.
+// na captura.
 type Record struct {
 	SchemaVersion   int            `json:"schemaVersion"`
 	IncidentID      string         `json:"incidentId"`
@@ -134,9 +135,9 @@ type JvmContext struct {
 	ThreadCount int    `json:"threadCount"`
 }
 
-// CodeContext e o fonte do frame de topo da app no stack da exception (Tier 2,
-// code-aware RCA). Resolvido pelo lado Java na captura; o Go so renderiza —
-// nunca acessa o fonte da app. Snippet e nil quando Origin == "UNAVAILABLE".
+// CodeContext e o fonte do frame de topo da app no stack da exception. Resolvido
+// na captura do incidente; este servico apenas renderiza, nunca acessa o fonte da
+// app. Snippet e nil quando Origin == "UNAVAILABLE".
 type CodeContext struct {
 	Symbol           string  `json:"symbol"`
 	File             string  `json:"file"`
@@ -148,7 +149,7 @@ type CodeContext struct {
 
 // Render monta o bloco legivel do laudo: cabecalho (simbolo (Arquivo:linha)) e,
 // quando ha fonte, o trecho numerado com '>' marcando a linha do frame. Sem
-// fonte, vira uma linha honesta. Espelha CodeContext.render() do core Java.
+// fonte, vira uma linha indicando que o fonte esta indisponivel.
 func (c *CodeContext) Render() string {
 	head := fmt.Sprintf("%s (%s:%d)", c.Symbol, c.File, c.Line)
 	if c.Origin == "UNAVAILABLE" || c.Snippet == nil || strings.TrimSpace(*c.Snippet) == "" {

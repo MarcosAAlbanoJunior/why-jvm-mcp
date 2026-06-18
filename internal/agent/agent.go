@@ -1,7 +1,5 @@
 // Package agent roda o loop de function calling sobre o catalogo de tools. E o
-// unico componente que gasta token, e so roda por incidente. Mantem o contrato
-// do agent Java (Provider/Message/ToolCall/Laudo) para o comportamento ser
-// consistente entre os dois lados do split.
+// unico componente que consome tokens de LLM e roda uma vez por incidente.
 package agent
 
 import "github.com/MarcosAAlbanoJunior/why-jvm-mcp/internal/incident"
@@ -72,12 +70,12 @@ type Laudo struct {
 	// HipotesesDescartadas e o diagnostico diferencial DETERMINISTICO (do triage,
 	// nao do LLM): o que NAO e a causa, cada item ancorado num sinal medido.
 	HipotesesDescartadas []string `json:"hipoteses_descartadas,omitempty"`
-	// CodeContext e o fonte do metodo suspeito (Tier 2), resolvido pelo lado Java
-	// na captura e so renderizado aqui. Nil quando nao ha o que apontar.
+	// CodeContext e o fonte do metodo suspeito, resolvido na captura do incidente
+	// e apenas renderizado aqui. Nil quando nao ha o que apontar.
 	CodeContext *incident.CodeContext `json:"code_context,omitempty"`
 }
 
-// Helpers de construcao de mensagem (espelham Message do core).
+// Helpers de construcao de mensagem.
 
 func systemMsg(content string) Message { return Message{Role: RoleSystem, Content: content} }
 func userMsg(content string) Message   { return Message{Role: RoleUser, Content: content} }

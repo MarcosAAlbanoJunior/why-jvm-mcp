@@ -1,24 +1,24 @@
 # why-jvm-mcp (analysis-service)
 
-O lado **Go** do split do [why-jvm](https://github.com/MarcosAAlbanoJunior/why-jvm):
-recebe o `IncidentRecord` JSON que o lado Java extrai do JFR, persiste, serve as
-tools MCP, roda o loop do agente (BYO-LLM) e despacha o laudo pros canais.
+Serviço de análise de causa raiz de incidentes de JVM. Recebe um `IncidentRecord`
+JSON via HTTP, persiste, serve as tools MCP sobre os dados, roda o loop do agente
+(BYO-LLM) e despacha um laudo legível para os canais.
 
-**Princípio:** o Go **nunca parseia JFR**. Só consome o JSON de agregados já
-mastigado pelo Java. Por isso o binário é leve e sobrevive ao OOM do app.
-
-O contrato entre os dois lados é o schema em [`schema/`](schema/) — uma cópia
-vendorada do canônico, que vive no repositório [`why-jvm`](https://github.com/MarcosAAlbanoJunior/why-jvm).
+Os incidentes são produzidos por um agente in-JVM — o
+[why-jvm](https://github.com/MarcosAAlbanoJunior/why-jvm) — que captura um snapshot
+JFR, extrai os agregados e envia este JSON. Este serviço **nunca parseia JFR**: só
+consome o JSON já agregado, o que mantém o binário leve e independente do app
+monitorado. O contrato entre os dois é o schema em [`schema/`](schema/).
 
 ## O que faz
 
 - **Ingest** — `POST /v1/incidents` recebe o `IncidentRecord` JSON, autentica
   (bearer), valida (`schemaVersion`, campos-chave) e persiste **idempotente** por
   `incidentId`, respondendo `202`. Store em disco lossless (guarda os bytes crus).
-- **Tools como leitores finos** do JSON — catálogo espelhando o `core` Java
-  (`triage`, `get_exception_details`, `get_thread_activity`, `get_gc_activity`,
-  `get_allocation_hotspots`, `get_lock_contention`, `get_endpoint_baseline`),
-  devolvendo agregados em texto. Expostas via HTTP e chamadas pelo agente in-process.
+- **Tools como leitores finos** do JSON — `triage`, `get_exception_details`,
+  `get_thread_activity`, `get_gc_activity`, `get_allocation_hotspots`,
+  `get_lock_contention`, `get_endpoint_baseline`, devolvendo agregados em texto.
+  Expostas via HTTP e chamadas pelo agente in-process.
 - **Loop do agente** — function calling sobre o catálogo até convergir num `Laudo`
   estruturado, com teto de tool calls (anti-loop de token).
 - **Providers BYO-LLM** (`internal/llm`) — clientes HTTP diretos (sem SDK) para
@@ -92,6 +92,6 @@ go test ./...
 
 Os testes carregam as **fixtures reais** de [`schema/fixtures`](schema/fixtures) e
 validam o circuito (202, idempotência, 401 token errado, 400 schemaVersion/JSON
-inválido) contra o mesmo contrato congelado que o lado Java produz.
+inválido) contra o mesmo contrato congelado que o agente in-JVM produz.
 
 > Só stdlib, sem dependências externas.

@@ -11,9 +11,8 @@ import (
 	"github.com/MarcosAAlbanoJunior/why-jvm-mcp/internal/agent"
 )
 
-// Webhook publica o laudo num incoming webhook que aceita {"text": ...} — Slack e
-// Mattermost. A URL e o unico segredo (vem do ambiente). Para Discord/Evolution o
-// formato do corpo difere; daria pra parametrizar depois.
+// Webhook publica o laudo num incoming webhook que aceita {"text": ...}, como
+// Slack e Mattermost. A URL e o unico segredo e vem do ambiente.
 type Webhook struct {
 	url  string
 	http *http.Client

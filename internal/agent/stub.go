@@ -10,8 +10,8 @@ var incidentIDRe = regexp.MustCompile(`incidentId=(\S+)`)
 
 // Stub e um provider deterministico, sem key, para fechar o circuito sem LLM e
 // para testes. Imita o caminho minimo de um agente real: triage primeiro, depois
-// drill-down dirigido pela triagem, e por fim um laudo JSON. Porta o
-// StubLlmProvider do core. Troque por um provider real implementando Provider.
+// drill-down dirigido pela triagem, e por fim um laudo JSON. Troque por um
+// provider real implementando Provider.
 type Stub struct{}
 
 // NewStub cria o provider stub.

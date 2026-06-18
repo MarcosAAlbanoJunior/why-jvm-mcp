@@ -20,8 +20,7 @@ import (
 // TestInvestigateEndToEndWithClaudeClient exercita o circuito inteiro do servico
 // com um cliente Claude REAL apontado para um LLM mockado: ingest -> store ->
 // /investigate -> loop do agente -> mapeamento de wire do provider -> tools ->
-// Laudo. Prova que as pecas se ligam sem rede real e sem o lado Java (a fixture
-// e o contrato).
+// Laudo. Prova que as pecas se ligam sem rede real, usando a fixture do contrato.
 func TestInvestigateEndToEndWithClaudeClient(t *testing.T) {
 	// LLM mockado: 1a chamada pede a tool triage; 2a devolve o laudo final.
 	var calls atomic.Int32

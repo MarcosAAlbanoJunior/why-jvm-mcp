@@ -1,5 +1,5 @@
 // Package store persiste os incidentes recebidos. Guarda os bytes JSON crus
-// (lossless), indexados por incidentId. Em disco hoje; Postgres depois.
+// (lossless), indexados por incidentId.
 package store
 
 // Store e o armazenamento durable e idempotente de incidentes.

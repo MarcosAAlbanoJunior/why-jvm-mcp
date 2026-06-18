@@ -42,7 +42,7 @@ markdown e sem texto antes ou depois.`
 
 // Loop e o loop de function calling. Investiga -> hipotese -> drill, ate
 // convergir num laudo, com teto de chamadas de tool para uma alucinacao nao
-// virar loop infinito de token. Porta o AgentLoop do core.
+// virar loop infinito de token.
 type Loop struct {
 	provider     Provider
 	registry     *tools.Registry
@@ -74,7 +74,7 @@ func (l *Loop) Investigate(rec *incident.Record) (Laudo, error) {
 		if !resp.WantsTools() {
 			laudo := parseLaudo(resp.FinalText, rec)
 			laudo.HipotesesDescartadas = differential(rec) // diferencial deterministico
-			laudo.CodeContext = rec.CodeContext            // fonte do metodo suspeito (Tier 2)
+			laudo.CodeContext = rec.CodeContext            // fonte do metodo suspeito
 			return laudo, nil
 		}
 		if used >= l.maxToolCalls {
@@ -176,7 +176,7 @@ func parseLaudo(text string, rec *incident.Record) Laudo {
 }
 
 // extractJSON pega do primeiro '{' ao ultimo '}' — modelos costumam cercar o
-// JSON em ```json ... ``` ou por texto. Porta AgentLoop.extractJson.
+// JSON em ```json ... ``` ou por texto.
 func extractJSON(text string) string {
 	start := strings.IndexByte(text, '{')
 	end := strings.LastIndexByte(text, '}')

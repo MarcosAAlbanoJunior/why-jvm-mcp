@@ -8,7 +8,7 @@ import (
 	"github.com/MarcosAAlbanoJunior/why-jvm-mcp/internal/incident"
 )
 
-// renderException porta GetExceptionDetailsTool.
+// renderException formata a exception do incidente: tipo, mensagem e stack trace.
 func renderException(r *incident.Record) string {
 	if r.Exception == nil {
 		return fmt.Sprintf("O incidente %s nao tem exception anexada (tipo: %s).", r.IncidentID, r.Type)
@@ -22,7 +22,7 @@ Stack trace:
 `, r.Endpoint, r.Type, r.Exception.Type, deref(r.Exception.Message), deref(r.Exception.StackTrace))
 }
 
-// renderGcActivity porta GetGcActivityTool.summarize.
+// renderGcActivity resume as pausas de GC na janela.
 func renderGcActivity(r *incident.Record) string {
 	gc := r.Dimensions.GcActivity
 	if gc == nil || len(gc.Pauses) == 0 {
@@ -40,7 +40,7 @@ Maior pausa: %dms (%s, causa: %s)
 `, gc.Count, gc.TotalPauseMs, worst.LongestPauseMs, worst.Name, worst.Cause)
 }
 
-// renderAllocationHotspots porta GetAllocationHotspotsTool.summarize.
+// renderAllocationHotspots resume os top call sites por bytes alocados na janela.
 func renderAllocationHotspots(r *incident.Record) string {
 	alloc := r.Dimensions.AllocationHotspots
 	if alloc == nil || len(alloc.TopSites) == 0 {
@@ -57,7 +57,7 @@ func renderAllocationHotspots(r *incident.Record) string {
 	return sb.String()
 }
 
-// renderLockContention porta GetLockContentionTool.summarize.
+// renderLockContention resume a contencao de lock na janela.
 func renderLockContention(r *incident.Record) string {
 	lock := r.Dimensions.LockContention
 	if lock == nil || len(lock.TopSites) == 0 {
@@ -72,7 +72,7 @@ func renderLockContention(r *incident.Record) string {
 	return sb.String()
 }
 
-// renderThreadActivity porta GetThreadActivityTool.
+// renderThreadActivity resume o que a thread do request fez (espera vs CPU).
 func renderThreadActivity(r *incident.Record) string {
 	a := r.Dimensions.ThreadActivity
 	if a == nil {
@@ -108,7 +108,7 @@ func renderThreadActivity(r *incident.Record) string {
 `, a.Thread, r.DurationMs, a.SleepMs, sleepSite, a.IoMs, a.LockMs, a.ParkMs, a.CpuSamples, conclusion)
 }
 
-// renderSlowTraces porta GetSlowTracesTool: arvore do trace, span dominante e N+1.
+// renderSlowTraces resume a arvore do trace: span dominante e deteccao de N+1.
 func renderSlowTraces(r *incident.Record) string {
 	traces := r.Dimensions.SlowTraces
 	if len(traces) == 0 {

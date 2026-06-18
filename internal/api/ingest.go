@@ -12,7 +12,7 @@ import (
 const maxBody = 8 << 20 // 8 MiB
 
 // ingest recebe um IncidentRecord JSON, valida e persiste de forma idempotente.
-// Responde 202 rapido — a investigacao (agente) roda async em fases posteriores.
+// Responde 202 rapido; no modo autonomo a investigacao roda async em background.
 func (h *handlers) ingest(w http.ResponseWriter, r *http.Request) {
 	if !h.authorized(r) {
 		writeError(w, http.StatusUnauthorized, "token de ingest invalido ou ausente")
