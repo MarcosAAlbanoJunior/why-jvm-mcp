@@ -3,3 +3,5 @@
 *.exe
 # store local em disco (default do dev)
 /incidents-store/
+# segredos/config local — versione apenas o .env.example
+.env

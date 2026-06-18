@@ -1,0 +1,31 @@
+# Sobe o analysis-service (lado Go do split) em container, lendo as variaveis do
+# .env (copie de .env.example). O playground encaminha os incidentes pra ca pela
+# rede compartilhada `whyjvm-net` — o mesmo nome aparece no compose do playground.
+#
+# Pre-requisito (uma vez so, cria a rede compartilhada):
+#   docker network create whyjvm-net
+#
+# Uso:
+#   cp .env.example .env   # ajuste o que precisar
+#   docker compose up --build
+services:
+  analysis-service:
+    build: .
+    env_file:
+      - .env
+    ports:
+      # Expoe no host pra voce conseguir curl direto (GET /healthz, etc.). O
+      # playground NAO usa esta porta publicada — fala pela rede interna.
+      - "9090:9090"
+    volumes:
+      # Store persiste entre restarts e fica visivel no host.
+      - ./incidents-store:/app/incidents-store
+    networks:
+      - whyjvm-net
+
+# Rede compartilhada entre este compose e o do playground. `external: true` => os
+# dois projetos entram numa rede pre-criada (docker network create whyjvm-net),
+# sem depender de quem sobe primeiro.
+networks:
+  whyjvm-net:
+    external: true

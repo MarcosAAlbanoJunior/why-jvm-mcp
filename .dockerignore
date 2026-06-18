@@ -1,0 +1,6 @@
+# Fora do contexto de build: artefatos, store local, segredos e metadados de git.
+/bin/
+/incidents-store/
+*.exe
+.env
+.git/
